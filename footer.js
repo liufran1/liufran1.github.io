@@ -48,8 +48,8 @@
       gap: 14px;
       box-sizing: border-box;
       height: 63px;
-      background: #fff;
-      border-top: 1px solid #e5e7eb;
+      background: var(--surface, #fff);
+      border-top: 1px solid var(--line, #e5e7eb);
     }
     a { display: block; color: #888; }
     a:hover, a:focus-visible { color: #333; }

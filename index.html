@@ -27,29 +27,22 @@
           <br></b>
           <br></b>
         </p>
-        <p>
-          <h2 align="left"><a href="#projects" id="projects-link"><b>Projects</b></a></h2>
-        </p>
-      </header>
+        <h2 class="drawer-heading">
+          <button type="button" class="drawer-toggle" id="projects-toggle" aria-expanded="true" aria-controls="projects">
+            Projects
+            <svg class="drawer-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 6-6"/></svg>
+          </button>
+        </h2>
 
-    </main>
-  </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <main>
-        <header class="projects-header">
-          <!-- <h1>Projects</h1> -->
-        </header>
-
-        <section class="project-grid" >
+        <div class="drawer" id="projects">
+          <div class="drawer__inner">
+            <div class="project-grid">
           <a href="https://liufran1.github.io/EmissionsTreemap/" class="project">
             <div class="project__art">
               <img src="../images/emissions_treemap.png" alt="Emissions Treemap preview">
             </div>
             <div class="project__body">
-              <h2 class="project__title">Emissions Treemap</h2>
+              <h3 class="project__title">Emissions Treemap</h3>
               <p class="project__desc">Breakdown of global greenhouse gas emissions by sector and country.</p>
               </div>
           </a>
@@ -59,7 +52,7 @@
               <img src="../images/vietnam_motorbikes.jpg" alt="Vietnam motorbikes project preview">
             </div>
             <div class="project__body">
-              <h2 class="project__title">Vietnam Motorbikes</h2>
+              <h3 class="project__title">Vietnam Motorbikes</h3>
               <p class="project__desc">A look into motorbikes and the environment in Vietnam.</p>
               </div>
           </a>
@@ -69,15 +62,19 @@
               <img src="../images/dataviz_preview.png" alt="Observable data visualization preview">
             </div>
             <div class="project__body">
-              <h2 class="project__title">Observable Visualizations</h2>
+              <h3 class="project__title">Observable Visualizations</h3>
               <p class="project__desc">Data visualizations hosted on Observable.</p>
               </div>
           </a>
-        </section>
+            </div>
+          </div>
+        </div>
+      </header>
 
-      </main>
-    </div>
+    </main>
+  </div>
   </section>
+
   <!-- <nav class="section-nav">
     <ul>
       <li><a href="#intro">Intro</a></li>
@@ -92,19 +89,37 @@
         </div>
   </footer>
   <script>
-    const projectsLink = document.getElementById('projects-link');
-    const projectsSection = document.getElementById('projects');
+    (function () {
+      // Change to false to start closed on a visitor's first visit
+      const OPEN_BY_DEFAULT = true;
+      const KEY = 'projects-drawer';
 
-    const scrollToProjects = (event) => {
-      if (!projectsSection) return;
-      event.preventDefault();
-      const top = projectsSection.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({ top, behavior: 'smooth' });
-    };
+      const toggle = document.getElementById('projects-toggle');
+      const drawer = document.getElementById('projects');
+      let open = OPEN_BY_DEFAULT;
 
-    if (projectsLink) {
-      projectsLink.addEventListener('click', scrollToProjects);
-    }
+      const render = () => {
+        toggle.setAttribute('aria-expanded', String(open));
+        drawer.classList.toggle('is-closed', !open);
+      };
+
+      // Remember the visitor's last choice
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved) open = saved === 'open';
+      } catch (e) {}
+
+      // Links to franklinliu.com/#projects always show the projects
+      if (location.hash === '#projects') open = true;
+      render();
+
+      toggle.addEventListener('click', () => {
+        open = !open;
+        drawer.classList.add('is-animated');
+        render();
+        try { localStorage.setItem(KEY, open ? 'open' : 'closed'); } catch (e) {}
+      });
+    })();
   </script>
 </body>
 

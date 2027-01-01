@@ -16,13 +16,11 @@ html {
 }
 
 header {
-  padding: 40px;
+  padding: 40px 40px 0;
 }
 
 #intro {
-  min-height: calc(100vh - var(--footer-height));
-  display: flex;
-  align-items: center;
+  padding-top: 32px;
 }
 
 main {
@@ -64,30 +62,70 @@ footer {
   color: #333;
 }
 
-.projects-header {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 40px 16px 24px;
-  text-align: left;
+/* Projects drawer */
+.drawer-heading {
+  margin: 0;
+  font-size: 1.5rem;
 }
 
-.projects-header h1 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.03em;
-  color: #1f2937;
+.drawer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawer-toggle:hover {
+  color: #666;
+}
+
+.drawer-toggle:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.drawer-arrow {
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.drawer-toggle[aria-expanded="true"] .drawer-arrow {
+  transform: rotate(180deg);
+}
+
+/* The side margin and matching grid padding leave room for card shadows */
+.drawer {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin: 0 -24px;
+}
+
+.drawer.is-closed {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.drawer.is-animated {
+  transition: grid-template-rows 360ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 360ms;
+}
+
+.drawer__inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .project-grid {
   display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 260px));
-  justify-content: center;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 16px 40px;
-  grid-auto-rows: auto;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, 260px);
+  gap: 24px;
+  padding: 16px 24px 48px;
 }
 
 .project {
@@ -158,12 +196,33 @@ footer {
 }
 
 @media (max-width: 640px) {
+  /* Keep the footer at the bottom when the drawer is closed */
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: 0;
+  }
+
   main {
     padding: 0;
   }
 
-  .projects-header {
-    padding-top: 24px;
+  #intro {
+    padding-top: 0;
+  }
+
+  header {
+    padding: 40px 24px 0;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project {
+    width: auto;
   }
 
   .project__body {
@@ -172,6 +231,7 @@ footer {
 
   footer {
     position: static;
+    margin-top: auto;
   }
 }
 
@@ -203,8 +263,9 @@ footer {
   color: #666;
 }
 
-@media (min-width: 900px) {
-  body {
-    padding-right: 240px;
+@media (prefers-reduced-motion: reduce) {
+  .drawer.is-animated,
+  .drawer-arrow {
+    transition: none;
   }
 }

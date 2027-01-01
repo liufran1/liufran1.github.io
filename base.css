@@ -13,6 +13,8 @@ body {
 
 html {
   scroll-behavior: smooth;
+  /* Reserve the scrollbar's space so opening the drawer doesn't shift the page */
+  scrollbar-gutter: stable;
 }
 
 header {

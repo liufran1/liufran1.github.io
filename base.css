@@ -3,9 +3,9 @@
 }
 
 body {
-  background-color: #f8f9fc;
-  font-family: Arial, sans-serif;
-  color: #333;
+  background-color: var(--bg);
+  font-family: var(--font);
+  color: var(--ink);
   margin: 0;
   padding: 0 0 var(--footer-height) 0;
   min-height: 100%;
@@ -28,12 +28,12 @@ main {
 }
 
 a {
-  color: #333;
+  color: var(--ink);
   text-decoration: none;
 }
 
 a:hover {
-  color: #888;
+  color: var(--ink-3);
 }
 
 .container {
@@ -61,7 +61,7 @@ a:hover {
 }
 
 .drawer-toggle:hover {
-  color: #666;
+  color: var(--ink-2);
 }
 
 .drawer-toggle:focus-visible {
@@ -110,8 +110,8 @@ a:hover {
   display: flex;
   flex-direction: column;
   width: 260px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
   text-decoration: none;
@@ -124,14 +124,14 @@ a:hover {
 .project:focus-visible {
   transform: translateY(-4px);
   box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
-  border-color: #333;
+  border-color: var(--ink);
 }
 
 .project__art {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  background: #f8fafc;
+  background: var(--bg);
 }
 
 .project__art img {
@@ -157,20 +157,20 @@ a:hover {
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--ink);
 }
 
 .project__desc {
   margin: 0;
   line-height: 1.7;
-  color: #475569;
+  color: var(--ink-2);
   font-size: 0.96rem;
 }
 
 .project__meta {
   margin-top: auto;
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--ink-3);
 }
 
 @media (max-width: 640px) {
